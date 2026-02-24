@@ -7,12 +7,16 @@ import base64
 from datetime import datetime
 import PyPDF2
 import io
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
 # ── AI CONFIGURATION ─────────────────────────────────────
-GEMINI_API_KEY = "AIzaSyCnPrQtTdo6znMl-jbHhay6cnkjW7D3iJQ"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 genai.configure(api_key=GEMINI_API_KEY)
 
 vision_model = genai.GenerativeModel("gemini-2.0-flash")
